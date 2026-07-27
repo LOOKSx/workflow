@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Internship Management System — Master Workflow Specification</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#12263f;
+  --navy-soft:#1f3a5f;
+  --accent:#8a6d3b;
+  --line:#d8dee7;
+  --line-soft:#e9edf3;
+  --paper:#ffffff;
+  --bg:#eceff4;
+  --ink:#1b2330;
+  --ink-soft:#4d5a6d;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:'IBM Plex Sans Thai',system-ui,sans-serif;
+  font-size:15px;line-height:1.7;
+}
+.sheet{
+  max-width:1180px;margin:0 auto;background:var(--paper);
+  box-shadow:0 0 0 1px var(--line),0 18px 60px rgba(18,38,63,.10);
+}
+/* ---------- cover ---------- */
+.cover{
+  background:linear-gradient(160deg,var(--navy) 0%,var(--navy-soft) 100%);
+  color:#fff;padding:64px 72px 56px;position:relative;overflow:hidden;
+}
+.cover:after{
+  content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;
+  border:1px solid rgba(255,255,255,.14);border-radius:50%;
+}
+.cover:before{
+  content:"";position:absolute;right:-40px;bottom:-200px;width:320px;height:320px;
+  border:1px solid rgba(255,255,255,.10);border-radius:50%;
+}
+.eyebrow{
+  font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+  color:#b9c7da;font-weight:600;margin:0 0 18px;
+}
+.cover h1{font-size:40px;line-height:1.25;margin:0 0 6px;font-weight:700;letter-spacing:-.01em}
+.cover h2{font-size:19px;font-weight:400;margin:0 0 30px;color:#c8d5e6}
+.rule{width:72px;height:3px;background:var(--accent);margin:0 0 28px}
+.meta{display:flex;flex-wrap:wrap;gap:38px;font-size:13.5px;position:relative;z-index:2}
+.meta div span{display:block;color:#93a7c0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:3px}
+.meta div b{font-weight:500;color:#fff}
+/* ---------- layout ---------- */
+.body{padding:0 72px 72px}
+section{padding-top:52px}
+.sec-head{display:flex;align-items:baseline;gap:14px;border-bottom:2px solid var(--navy);padding-bottom:10px;margin-bottom:26px}
+.sec-num{
+  font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:500;
+  background:var(--navy);color:#fff;padding:3px 9px;border-radius:2px;letter-spacing:.06em;
+}
+.sec-head h3{margin:0;font-size:23px;font-weight:700;color:var(--navy)}
+.sec-head .en{font-size:13px;color:var(--ink-soft);font-weight:400;margin-left:auto}
+p.lead{color:var(--ink-soft);margin:0 0 22px;max-width:900px}
+/* ---------- toc ---------- */
+.toc{display:grid;grid-template-columns:repeat(3,1fr);gap:0 34px;margin:0;padding:0;list-style:none;
+  border:1px solid var(--line);border-radius:3px;padding:22px 26px;background:#fafbfd}
+.toc li{border-bottom:1px dotted var(--line);padding:6px 0;font-size:13.5px}
+.toc li a{color:var(--ink);text-decoration:none;display:flex;gap:10px}
+.toc li a:hover{color:var(--navy);font-weight:600}
+.toc li a i{font-style:normal;font-family:'IBM Plex Mono',monospace;color:var(--accent);font-weight:500;min-width:22px}
+/* ---------- arch cards ---------- */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.card{border:1px solid var(--line);border-top:3px solid var(--navy);padding:20px 24px;background:#fff}
+.card h4{margin:0 0 12px;font-size:16px;color:var(--navy);font-weight:700}
+.card ul{margin:0;padding-left:18px}
+.card li{margin-bottom:6px;font-size:14px}
+.card li b{color:var(--navy-soft)}
+.tag{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:11.5px;
+  background:#eef2f7;border:1px solid var(--line);color:var(--navy-soft);
+  padding:1px 7px;border-radius:2px;margin:2px 4px 2px 0}
+/* ---------- table ---------- */
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+thead th{background:var(--navy);color:#fff;text-align:left;padding:12px 14px;font-weight:600;font-size:13px;letter-spacing:.02em}
+tbody td{border:1px solid var(--line);padding:13px 14px;vertical-align:top}
+tbody tr:nth-child(even){background:#fafbfd}
+.role{font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--navy);white-space:nowrap}
+.role small{display:block;font-family:'IBM Plex Sans Thai';font-weight:500;color:var(--ink-soft);margin-top:3px}
+td ul{margin:0;padding-left:16px}
+td ul li{margin-bottom:4px}
+/* ---------- workflow blocks ---------- */
+.wf{border:1px solid var(--line);margin-bottom:30px;background:#fff;page-break-inside:avoid}
+.wf-head{display:flex;align-items:center;gap:14px;padding:14px 22px;background:#f5f7fa;border-bottom:1px solid var(--line)}
+.wf-id{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:#fff;background:var(--accent);padding:4px 10px;border-radius:2px;letter-spacing:.05em}
+.wf-head h4{margin:0;font-size:16.5px;color:var(--navy);font-weight:700}
+.wf-head .en{font-size:12.5px;color:var(--ink-soft);margin-left:auto;text-align:right}
+.wf-files{padding:10px 22px;border-bottom:1px dashed var(--line);font-size:12px;color:var(--ink-soft);background:#fff}
+.wf-files b{color:var(--navy);font-weight:600;letter-spacing:.04em;text-transform:uppercase;font-size:11px;margin-right:8px}
+.wf-files code{font-family:'IBM Plex Mono',monospace;background:#eef2f7;padding:1px 6px;border-radius:2px;margin-right:5px;color:var(--navy-soft);font-size:11.5px}
+.wf-body{padding:22px 18px 26px;display:flex;justify-content:center;overflow-x:auto}
+.mermaid{width:100%;text-align:center}
+.master{border-top:3px solid var(--accent)}
+/* ---------- footer ---------- */
+footer{background:var(--navy);color:#b9c7da;padding:26px 72px;font-size:12.5px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer b{color:#fff;font-weight:600}
+@media print{
+  body{background:#fff}
+  .sheet{box-shadow:none;max-width:none}
+  .cover{padding:40px}
+  .body{padding:0 40px 40px}
+  section{page-break-inside:avoid}
+}
+@media (max-width:900px){
+  .body,.cover,footer{padding-left:24px;padding-right:24px}
+  .toc{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr}
+  .cover h1{font-size:28px}
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<div class="cover">
+  <p class="eyebrow">Master Workflow Specification &nbsp;·&nbsp; Version 1.0</p>
+  <h1>ระบบบริหารจัดการการฝึกงานนักศึกษา</h1>
+  <h2>Internship Management System — เอกสารวิเคราะห์กระบวนการทำงานฉบับสมบูรณ์</h2>
+  <div class="rule"></div>
+  <div class="meta">
+    <div><span>Source Project</span><b>progressintern</b></div>
+    <div><span>Backend</span><b>Go 1.20+ / Gin · MySQL · TiDB</b></div>
+    <div><span>Frontend</span><b>Angular 17+ · TailwindCSS</b></div>
+    <div><span>Security</span><b>JWT · Bcrypt · RBAC</b></div>
+    <div><span>Scope</span><b>14 Core Workflows · 13 Handlers</b></div>
+  </div>
+</div>
+
+<div class="body">
+
+<section id="s1">
+  <div class="sec-head"><span class="sec-num">01</span><h3>ภาพรวมสถาปัตยกรรมระบบ</h3><span class="en">System Architecture Overview</span></div>
+  <p class="lead">ระบบออกแบบตามหลัก <b>Clean &amp; Decoupled Architecture</b> แยกชั้น Presentation, API และ Data Layer ออกจากกันอย่างชัดเจน เพื่อรองรับการทำงานร่วมกันของสถาบันการศึกษา นักศึกษา สถานประกอบการ พี่เลี้ยง และผู้ดูแลระบบแบบครบวงจร</p>
+  <div class="cards">
+    <div class="card">
+      <h4>Backend Core</h4>
+      <ul>
+        <li><b>Framework</b> — Go 1.20+ ร่วมกับ Gin Web Framework</li>
+        <li><b>Database</b> — MySQL / TiDB, Relational Schema 14+ ตาราง</li>
+        <li><b>Security</b> — JWT Authentication (อายุ Token 24 ชั่วโมง), Bcrypt Password Hashing</li>
+        <li><b>Protection</b> — Rate Limiter Middleware 30 requests/min บน Auth Endpoints</li>
+        <li><b>Authorization</b> — Role-Based Access Control (RBAC) พร้อม Data Isolation รายบทบาท</li>
+      </ul>
+      <div style="margin-top:12px">
+        <span class="tag">Gin</span><span class="tag">GORM</span><span class="tag">JWT</span><span class="tag">Bcrypt</span><span class="tag">RBAC</span><span class="tag">RateLimiter</span>
+      </div>
+    </div>
+    <div class="card">
+      <h4>Frontend Core</h4>
+      <ul>
+        <li><b>Framework</b> — Angular 17+ (Standalone Components)</li>
+        <li><b>State</b> — RxJS Centralized <code>InternshipDataService</code> + Reactive State Management</li>
+        <li><b>Styling</b> — TailwindCSS พร้อม Dynamic UI Components</li>
+        <li><b>Device API</b> — Geolocation API สำหรับ GPS Check-in / Check-out</li>
+        <li><b>Session</b> — จัดเก็บ JWT Token ใน LocalStorage และแนบผ่าน Authorization Header</li>
+      </ul>
+      <div style="margin-top:12px">
+        <span class="tag">Angular 17</span><span class="tag">RxJS</span><span class="tag">TailwindCSS</span><span class="tag">Geolocation</span><span class="tag">LocalStorage</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="wf" style="margin-top:26px">
+    <div class="wf-head"><span class="wf-id">ARCH</span><h4>แผนภาพสถาปัตยกรรมระดับระบบ</h4><span class="en">High-Level System Architecture</span></div>
+    <div class="wf-body"><pre class="mermaid">
+flowchart LR
+    subgraph CLIENT ["Presentation Layer"]
+        U1["นักศึกษา / Student"]
+        U2["สถานประกอบการ / Mentor"]
+        U3["อาจารย์นิเทศ / Advisor"]
+        U4["ผู้ดูแลระบบ / Admin"]
+        FE["Angular 17 Standalone App<br/>TailwindCSS + RxJS Data Service"]
+    end
+    subgraph API ["Application Layer — Go / Gin"]
+        MW["Middleware Chain<br/>Rate Limiter → JWT Auth → RequireRole"]
+        H1["Auth &amp; Registration Handlers"]
+        H2["Recruitment Handlers<br/>Jobs · Applications · Internships"]
+        H3["Operations Handlers<br/>Attendance · Logbooks · Leaves"]
+        H4["Academic Handlers<br/>Assignments · Submissions · Evaluations"]
+        H5["Support Handlers<br/>Uploads · Tickets · Notifications · Admin"]
+    end
+    subgraph DATA ["Data Layer"]
+        DB[("MySQL / TiDB<br/>14+ Relational Tables")]
+        FS[("File Storage<br/>./uploads/")]
+    end
+    U1 --> FE
+    U2 --> FE
+    U3 --> FE
+    U4 --> FE
+    FE -->|"HTTPS / REST + Bearer Token"| MW
+    MW --> H1
+    MW --> H2
+    MW --> H3
+    MW --> H4
+    MW --> H5
+    H1 --> DB
+    H2 --> DB
+    H3 --> DB
+    H4 --> DB
+    H5 --> DB
+    H5 --> FS
+    </pre></div>
+  </div>
+</section>
+
+<section id="s2">
+  <div class="sec-head"><span class="sec-num">02</span><h3>บทบาท หน้าที่ และกฎความเป็นส่วนตัวของข้อมูล</h3><span class="en">User Roles &amp; Data Privacy Rules</span></div>
+  <table>
+    <thead>
+      <tr><th style="width:14%">บทบาท (Role)</th><th style="width:34%">สิทธิ์การเข้าถึงข้อมูล (Data Isolation Rules)</th><th style="width:52%">สิทธิ์และหน้าที่หลักในระบบ</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="role">student<small>นักศึกษา</small></td>
+        <td>เข้าถึงข้อมูลของตนเอง, อาจารย์ในสถานศึกษาเดียวกัน, สถานประกอบการและพี่เลี้ยงที่ตนสมัครหรือฝึกงานอยู่เท่านั้น</td>
+        <td><ul>
+          <li>ค้นหาและยื่นใบสมัครฝึกงาน พร้อมแนบ Resume / Cover Letter</li>
+          <li>บันทึกเวลาเข้า-ออกงานด้วย GPS Check-in / Check-out</li>
+          <li>เขียนและส่งรายงานประจำวัน/สัปดาห์ (Logbook)</li>
+          <li>ยื่นขอลาป่วย / ลากิจ (Leave Request)</li>
+          <li>ส่งงานตามสั่ง (Assignments) และตรวจสอบผลคะแนนประเมิน</li>
+        </ul></td>
+      </tr>
+      <tr>
+        <td class="role">company<small>สถานประกอบการ / พี่เลี้ยง</small></td>
+        <td>เข้าถึงเฉพาะนักศึกษาที่สมัครงานหรือกำลังฝึกงานในบริษัทของตน, พนักงานในบริษัทเดียวกัน และอาจารย์ที่ดูแลนักศึกษาเหล่านั้น</td>
+        <td><ul>
+          <li>ลงทะเบียนและจัดการข้อมูลบริษัท</li>
+          <li>ประกาศตำแหน่งรับสมัครฝึกงาน (Job Postings)</li>
+          <li>ออกรหัสเชิญพนักงาน/พี่เลี้ยงในบริษัท (Employee Code)</li>
+          <li>คัดเลือก นัดสัมภาษณ์ และอนุมัติใบสมัครนักศึกษา</li>
+          <li>ตรวจสอบเวลา GPS Check-in, อนุมัติ Logbook &amp; Leave Requests</li>
+          <li>มอบหมายงาน และประเมินผลการฝึกงาน (Rubric Evaluation)</li>
+        </ul></td>
+      </tr>
+      <tr>
+        <td class="role">advisor<small>อาจารย์ที่ปรึกษา / นิเทศ</small></td>
+        <td>เข้าถึงเฉพาะนักศึกษาและอาจารย์ในสถานศึกษา (School) เดียวกัน รวมถึงสถานประกอบการที่นักศึกษาในสังกัดไปฝึกงาน</td>
+        <td><ul>
+          <li>ติดตามความก้าวหน้าและการปฏิบัติงานของนักศึกษาในดูแล</li>
+          <li>ตรวจสอบบันทึกเวลา GPS และรายงาน Logbook</li>
+          <li>มอบหมายงาน / รายงานวิชาการ</li>
+          <li>ประเมินผลการฝึกงานจากฝั่งสถาบันการศึกษา</li>
+        </ul></td>
+      </tr>
+      <tr>
+        <td class="role">admin<small>ผู้ดูแลระบบ</small></td>
+        <td>เข้าถึงข้อมูลและจัดการได้ทุกส่วนในระบบทั้งหมดแบบ Full Access</td>
+        <td><ul>
+          <li>จัดการสถาบันการศึกษา (Schools) และบริษัท</li>
+          <li>ออกรหัสลงทะเบียน (Enrollment Codes) กำหนดบทบาทและโควต้า</li>
+          <li>จัดการบัญชีผู้ใช้งาน และกำหนดบทบาท / สถานะการใช้งาน</li>
+          <li>เข้าถึงระบบจัดการตารางข้อมูลและ Helpdesk Tickets</li>
+        </ul></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="s3">
+  <div class="sec-head"><span class="sec-num">03</span><h3>สารบัญกระบวนการทำงานหลัก</h3><span class="en">Index of 14 Core Workflows</span></div>
+  <ul class="toc">
+    <li><a href="#wf1"><i>01</i> ตรวจสอบ Enrollment Code &amp; สมัครสมาชิก</a></li>
+    <li><a href="#wf2"><i>02</i> ยืนยันตัวตนและการจัดการสิทธิ์ (RBAC)</a></li>
+    <li><a href="#wf3"><i>03</i> ประกาศงานและการจัดการโควต้า</a></li>
+    <li><a href="#wf4"><i>04</i> ยื่นใบสมัครและอนุมัติการฝึกงาน</a></li>
+    <li><a href="#wf5"><i>05</i> บันทึกเวลาเข้า-ออกงานด้วย GPS</a></li>
+    <li><a href="#wf6"><i>06</i> รายงานสมุดบันทึกการฝึกงาน</a></li>
+    <li><a href="#wf7"><i>07</i> ยื่นและอนุมัติใบลา</a></li>
+    <li><a href="#wf8"><i>08</i> การสั่งงานและตรวจส่งงาน</a></li>
+    <li><a href="#wf9"><i>09</i> เกณฑ์ Rubric และประเมินผล</a></li>
+    <li><a href="#wf10"><i>10</i> รหัสเชิญบุคลากรในบริษัท</a></li>
+    <li><a href="#wf11"><i>11</i> อัปโหลดไฟล์และสื่อประกอบ</a></li>
+    <li><a href="#wf12"><i>12</i> ศูนย์ช่วยเหลือและแก้ปัญหา</a></li>
+    <li><a href="#wf13"><i>13</i> การจัดการของผู้ดูแลระบบ</a></li>
+    <li><a href="#wf14"><i>14</i> แจ้งเตือนและสถานะออนไลน์</a></li>
+    <li><a href="#s5"><i>E2E</i> วงจรชีวิตการฝึกงานเต็มรูปแบบ</a></li>
+  </ul>
+</section>
+
+<section id="s4">
+  <div class="sec-head"><span class="sec-num">04</span><h3>รายละเอียด Workflow แยกตามระบบงานหลัก</h3><span class="en">14 Core Workflows with Diagrams</span></div>
+
+  <div class="wf" id="wf1">
+    <div class="wf-head"><span class="wf-id">WF-01</span><h4>ระบบตรวจสอบ Enrollment Code และสมัครสมาชิก</h4><span class="en">Registration &amp; Verification</span></div>
+    <div class="wf-files"><b>Source</b><code>handlers/auth.go</code><code>models/models.go</code></div>
+    <div class="wf-body"><pre class="mermaid">
+sequenceDiagram
+    autonumber
+    actor User as ผู้ใช้งานใหม่
+    participant FE as Angular Frontend
+    participant AuthAPI as Auth Handler (Go)
+    participant DB as Database
+
+    User->>FE: ป้อน Enrollment Code
+    FE->>AuthAPI: GET /api/auth/validate-code?code=xxx
+    AuthAPI->>DB: ตรวจสอบ is_active, used_count &lt; max_uses, expires_at &gt; now
+    DB-->>AuthAPI: คืนค่า role, school_id, company_id
+    AuthAPI-->>FE: ส่งฟอร์มสมัครสมาชิกที่สอดคล้องกับ Role
+
+    User->>FE: กรอกข้อมูลส่วนตัว (ชื่อ, อีเมล, รหัสผ่าน)
+    FE->>AuthAPI: POST /api/auth/register
+    AuthAPI->>DB: 1. Hash รหัสผ่านด้วย bcrypt
+    AuthAPI->>DB: 2. เพิ่ม used_count ใน enrollment_codes
+    AuthAPI->>DB: 3. บันทึก users (สร้างบริษัทอัตโนมัติหาก role = company)
+    AuthAPI-->>FE: สมัครสมาชิกสำเร็จ (HTTP 201 Created)
+    </pre></div>
+  </div>
+
+  <div class="wf" id="wf2">
+    <div class="wf-head"><span class="wf-id">WF-02</span><h4>ระบบยืนยันตัวตนและการจัดการสิทธิ์</h4><span class="en">Authentication &amp; RBAC Enforcement</span></div>
+    <div class="wf-files"><b>Source</b><code>middleware/auth.go</code><code>routes/routes.go</code></div>
+    <div class="wf-body"><pre class="mermaid">
+flowchart TD
+    A["ผู้ใช้งานส่ง Email และ Password"] --> B["POST /api/auth/login"]
+    B --> C{"ตรวจสอบ Bcrypt Password Hash"}
+    C -->|ไม่ถูกต้อง| D["HTTP 401 Unauthorized"]
+    C -->|ถูกต้อง| E["ออก JWT Token อายุ 24 ชั่วโมง"]
+    E --> F["ส่งกลับ JWT Token และ User Profile"]
+    F --> G["Frontend บันทึก Token ใน LocalStorage"]
+    G --> H["ส่ง HTTP Request ไปยัง Protected Endpoint"]
+    H --> I["แนบ Header Authorization: Bearer Token"]
+    I --> J["AuthMiddleware ตรวจสอบ Token และ Extract Claims"]
+    J --> K{"RequireRole Check"}
+    K -->|ไม่มีสิทธิ์| L["HTTP 403 Forbidden"]
+    K -->|มีสิทธิ์| M["ส่งต่อคำขอไปยัง API Handler"]
+    style D fill:#fbe9e9,stroke:#b04141
+    style L fill:#fbe9e9,stroke:#b04141
+    style M fill:#e8f2ea,stroke:#3f7d54
+    </pre></div>
+  </div>
+
+  <div class="wf" id="wf3">
+    <div class="wf-head"><span class="wf-id">WF-03</span><h4>ระบบสร้างประกาศงานและการจัดการโควต้า</h4><span class="en">Job Posting &amp; Slot Management</span></div>
+    <div class="wf-files"><b>Source</b><code>handlers/jobs.go</code></div>
+    <div class="wf-body"><pre class="mermaid">
+flowchart TD
+    A["Company / Admin สร้างประกาศงาน<br/>POST /api/jobs"] --> B["กำหนดรายละเอียด: ชื่องาน, คำอธิบาย, เงินเดือน, slots"]
+    B --> C["กำหนดเงื่อนไขเวลา: checkin_time, checkout_time,<br/>lated_time, work_days"]
+    C --> D["บันทึกสถานะงานเป็น open ในตาราง job_postings"]
+    D --> E["นักศึกษายื่นใบสมัครงาน"]
+    E --> F["บริษัทกดอนุมัติใบสมัคร (approved)"]
+    F --> G["ระบบตัดโควต้าอัตโนมัติ slots = slots - 1"]
+    G --> H{"โควต้าคงเหลือ"}
+    H -->|"slots &gt; 0"| I["สถานะงานยังคงเป็น open"]
+    H -->|"slots &lt;= 0"| J["ระบบปรับสถานะงานเป็น filled อัตโนมัติ"]
+    style I fill:#e8f2ea,stroke:#3f7d54
+    style J fill:#fdf3e3,stroke:#a97c2f
+    </pre></div>
+  </div>
+
+  <div class="wf" id="wf4">
+    <div class="wf-head"><span class="wf-id">WF-04</span><h4>ระบบการยื่นใบสมัครและการอนุมัติการฝึกงาน</h4><span class="en">Application &amp; Internship Lifecycle</span></div>
+    <div class="wf-files"><b>Source</b><code>handlers/applications.go</code><code>handlers/internships.go</code></div>
+    <div class="wf-body"><pre class="mermaid">
+sequenceDiagram
+    autonumber
+    actor Student as นักศึกษา
+    actor Company as บริษัท
+    participant API as Backend API (Go)
+    participant DB as MySQL / TiDB
+
+    Student->>API: POST /api/applications (ใบสมัคร + Resume)
+    API->>DB: บันทึก applications (status: pending)
+    API->>DB: สร้าง Notification แจ้งบริษัท
+
+    Company->>API: GET /api/applications/company/:id
+    alt เรียกสัมภาษณ์
+        Company->>API: PUT /api/applications/:id/status (interview)
+    else ปฏิเสธ
+        Company->>API: PUT /api/applications/:id/status (rejected + rejection_reason)
+    else อนุมัติการฝึกงาน
+        Company->>API: PUT /api/applications/:id/status (approved)
+        API->>DB: 1. อัปเดต application status = approved
+        API->>DB: 2. ลดโควต้า slots = slots - 1
+        API->>DB: 3. สร้าง Internship Record อัตโนมัติ (status: active)
+    end
+    </pre></div>
+  </div>
+
+  <div class="wf" id="wf5">
+    <div class="wf-head"><span class="wf-id">WF-05</span><h4>ระบบบันทึกเวลาเข้า-ออกงานด้วย GPS</h4><span class="en">GPS Attendance Check-in / Check-out</span></div>
+    <div class="wf-files"><b>Source</b><code>handlers/attendance.go</code></div>
+    <div class="wf-body"><pre class="mermaid">
+sequenceDiagram
+    autonumber
+    actor Student as นักศึกษา
+    participant App as Angular App (Geolocator)
+    participant API as Attendance Handler (Go)
+    participant DB as Database
+
+    Student->>App: กดยืนยันลงเวลาเข้างาน (Check-In)
+    App->>App: ดึงพิกัด GPS ปัจจุบัน (Latitude, Longitude)
+    App->>API: POST /api/attendance/check-in (internship_id, lat, lng)
+    API->>DB: ดึง checkin_time และ lated_time จาก job_postings
+    API->>API: เปรียบเทียบเวลาปัจจุบันกับ lated_time
+    alt ภายในเวลาที่กำหนด
+        API->>DB: บันทึก attendances (status = present)
+    else เกินเวลาที่กำหนด
+        API->>DB: บันทึก attendances (status = late)
+    end
+    API-->>App: ตอบกลับบันทึกเวลาสำเร็จ
+
+    Student->>App: กดยืนยันลงเวลาออกงาน (Check-Out)
+    App->>API: PUT /api/attendance/check-out (internship_id)
+    API->>DB: บันทึก check_out_time และสะสมชั่วโมงใน internships.total_hours
+    </pre></div>
+  </div>
+
+  <div class="wf" id="wf6">
+    <div class="wf-head"><span class="wf-id">WF-06</span><h4>ระบบรายงานสมุดบันทึกการฝึกงาน</h4><span class="en">Logbook Approval Workflow</span></div>
+    <div class="wf-files"><b>Source</b><code>handlers/logbooks.go</code></div>
+    <div class="wf-body"><pre class="mermaid">
+stateDiagram-v2
+    direction LR
+    [*] --> Draft: นักศึกษาเขียนรายงาน POST /api/logbooks
+    Draft --> Draft: แก้ไขเนื้อหา PUT /api/logbooks/(id)
+    Draft --> Submitted: ยืนยันส่งรายงาน (submitted_at)
+    Submitted --> Approved: พี่เลี้ยง/อาจารย์อนุมัติ + mentor_comment
+    Submitted --> Rejected: ส่งกลับแก้ไข + mentor_comment
+    Rejected --> Draft: นักศึกษาปรับปรุงแล้วส่งใหม่
+    Approved --> [*]: บันทึกประวัติและผลการประเมิน
+    </pre></div>
+  </div>
+
+  <div class="wf" id="wf7">
+    <div class="wf-head"><span class="wf-id">WF-07</span><h4>ระบบการยื่นและอนุมัติใบลา</h4><span class="en">Leave Management Workflow</span></div>
+    <div class="wf-files"><b>Source</b><code>handlers/leaves.go</code></div>
+    <div class="wf-body"><pre class="mermaid">
+flowchart TD
+    A["นักศึกษากรอกฟอร์มขอลา POST /api/leaves"] --> B["ระบุประเภท: ลาป่วย sick / ลากิจ personal"]
+    B --> C["ระบุช่วงวัน start_date ถึง end_date และเหตุผล"]
+    C --> D["บันทึกลงตาราง leave_requests (status: pending)"]
+    D --> E["ส่ง Notification แจ้งพี่เลี้ยง / สถานประกอบการ"]
+    E --> F["พี่เลี้ยง/บริษัทดึงรายการคำขอ GET /api/leaves"]
+    F --> G{"พิจารณาคำขอลา"}
+    G -->|อนุมัติ| H["PUT /api/leaves/:id/status (approved + comment)"]
+    G -->|ปฏิเสธ| I["PUT /api/leaves/:id/status (rejected + comment)"]
+    H --> J["บันทึก approved_at และแจ้งเตือนนักศึกษา"]
+    I --> J
+    style H fill:#e8f2ea,stroke:#3f7d54
+    style I fill:#fbe9e9,stroke:#b04141
+    </pre></div>
+  </div>
+
+  <div class="wf" id="wf8">
+    <div class="wf-head"><span class="wf-id">WF-08</span><h4>ระบบการสั่งงานและการตรวจส่งงาน</h4><span class="en">Assignments &amp; Submissions</span></div>
+    <div class="wf-files"><b>Source</b><code>handlers/assignments.go</code><code>handlers/submissions.go</code></div>
+    <div class="wf-body"><pre class="mermaid">
+flowchart TD
+    A["อาจารย์ / พี่เลี้ยงสร้างใบงาน POST /api/assignments"] --> B["กำหนดหัวข้อ, คำอธิบาย, due_date, points"]
+    B --> C["บันทึกข้อมูลลงตาราง assignments"]
+    C --> D["นักศึกษาอัปโหลดไฟล์ / พิมพ์คำตอบ POST /api/submissions"]
+    D --> E{"ตรวจสอบเวลาส่งเทียบกับ due_date"}
+    E -->|ส่งทันเวลา| F["status: submitted"]
+    E -->|ส่งช้ากว่ากำหนด| G["status: late"]
+    F --> H["ผู้ตรวจให้คะแนน PUT /api/submissions/:id/grade"]
+    G --> H
+    H --> I["บันทึก score และ feedback → status: graded"]
+    style F fill:#e8f2ea,stroke:#3f7d54
+    style G fill:#fdf3e3,stroke:#a97c2f
+    style I fill:#e9eef7,stroke:#3b5b8c
+    </pre></div>
+  </div>
+
+  <div class="wf" id="wf9">
+    <div class="wf-head"><span class="wf-id">WF-09</span><h4>ระบบสร้างเกณฑ์ Rubric และประเมินผลการฝึกงาน</h4><span class="en">Evaluation &amp; Rubric Scoring</span></div>
+    <div class="wf-files"><b>Source</b><code>handlers/evaluation_rubric.go</code><code>handlers/evaluations.go</code></div>
+    <div class="wf-body"><pre class="mermaid">
+flowchart TD
+    A["อาจารย์ / Admin สร้าง Rubric Template"] --> B["กำหนดเกณฑ์การประเมิน Criteria และ Max Scores"]
+    B --> C["เมื่อสิ้นสุดการฝึกงาน ผู้ประเมินเปิดฟอร์มประเมิน"]
+    C --> D{"บทบาทผู้ประเมิน<br/>Evaluator Role"}
+    D -->|mentor| E1["พี่เลี้ยงประเมินทักษะการทำงานจริง"]
+    D -->|advisor| E2["อาจารย์ประเมินรายงานและวิชาการ"]
+    D -->|company| E3["สถานประกอบการประเมินภาพรวม"]
+    E1 --> F["บันทึกคะแนนรายข้อลง evaluation_scores"]
+    E2 --> F
+    E3 --> F
+    F --> G["คำนวณคะแนนรวมสุทธิ พร้อม Comment"]
+    G --> H["อัปเดตสถานะ internships เป็น completed"]
+    style H fill:#e8f2ea,stroke:#3f7d54
+    </pre></div>
+  </div>
+
+  <div class="wf" id="wf10">
+    <div class="wf-head"><span class="wf-id">WF-10</span><h4>ระบบรหัสเชิญบุคลากรในบริษัท</h4><span class="en">Company Employee Invites</span></div>
+    <div class="wf-files"><b>Source</b><code>handlers/companies.go</code><code>routes/routes.go</code></div>
+    <div class="wf-body"><pre class="mermaid">
+sequenceDiagram
+    autonumber
+    actor Manager as ผู้บริหารบริษัท (Owner)
+    actor NewStaff as พนักงาน / พี่เลี้ยงใหม่
+    participant API as Company Handler (Go)
+    participant DB as Database
+
+    Manager->>API: POST /api/company/employees/codes
+    API->>DB: บันทึก enrollment_codes (role: company, company_id: X)
+    API-->>Manager: คืนค่า Employee Invite Code (เช่น COMP-7890)
+
+    Manager->>NewStaff: ส่งรหัสเชิญให้พนักงานใหม่
+    NewStaff->>API: GET /api/auth/validate-code?code=COMP-7890
+    API-->>NewStaff: ยืนยันรหัสถูกต้อง คืน company_name และ company_id
+
+    NewStaff->>API: POST /api/auth/register (พร้อมรหัสเชิญ)
+    API->>DB: ผูก company_id อัตโนมัติ + เพิ่ม used_count
+    API-->>NewStaff: ลงทะเบียนสำเร็จ เข้าใช้งานในฐานะพนักงานบริษัท
+    </pre></div>
+  </div>
+
+  <div class="wf" id="wf11">
+    <div class="wf-head"><span class="wf-id">WF-11</span><h4>ระบบอัปโหลดไฟล์และสื่อประกอบ</h4><span class="en">File Upload Management</span></div>
+    <div class="wf-files"><b>Source</b><code>handlers/uploads.go</code></div>
+    <div class="wf-body"><pre class="mermaid">
+flowchart TD
+    A["ผู้ใช้งานส่งไฟล์ผ่าน Form / Request"] --> B["POST /api/upload + Bearer Token"]
+    B --> C["AuthMiddleware ตรวจสอบ JWT Token"]
+    C --> D{"ตรวจสอบประเภทไฟล์<br/>Upload Type"}
+    D -->|resume| E1["จัดเก็บเป็น resume ใน ./uploads/"]
+    D -->|certificate| E2["จัดเก็บเป็น certificate ใน ./uploads/"]
+    D -->|logbook_attachment| E3["จัดเก็บเป็น logbook_attachment ใน ./uploads/"]
+    D -->|company_doc| E4["จัดเก็บเป็น company_doc ใน ./uploads/"]
+    E1 --> F["บันทึก Metadata ลงตาราง file_uploads"]
+    E2 --> F
+    E3 --> F
+    E4 --> F
+    F --> G["คืนค่า Relative File Path และ Download URL"]
+    G --> H["เรียกดูไฟล์ผ่าน Static Route GET /api/uploads/*"]
+    </pre></div>
+  </div>
+
+  <div class="wf" id="wf12">
+    <div class="wf-head"><span class="wf-id">WF-12</span><h4>ระบบศูนย์ช่วยเหลือและแก้ปัญหา</h4><span class="en">Support Ticket Workflow</span></div>
+    <div class="wf-files"><b>Source</b><code>handlers/tickets.go</code></div>
+    <div class="wf-body"><pre class="mermaid">
+stateDiagram-v2
+    direction LR
+    [*] --> Open: ผู้ใช้เปิด Ticket POST /api/tickets
+    Open --> InProgress: Admin รับเรื่อง / ตอบกลับ POST /api/tickets/(id)/replies
+    InProgress --> InProgress: ผู้ใช้และ Admin สื่อสารโต้ตอบเพิ่มเติม
+    InProgress --> Closed: แก้ไขเรียบร้อย PUT /api/tickets/(id)/status
+    Open --> Closed: ผู้ใช้ขอยกเลิกหรือปิดเคส
+    Closed --> [*]: ปิดการสื่อสารใน Ticket
+    </pre></div>
+  </div>
+
+  <div class="wf" id="wf13">
+    <div class="wf-head"><span class="wf-id">WF-13</span><h4>ระบบการจัดการสถาบันและรหัสลงทะเบียนของผู้ดูแลระบบ</h4><span class="en">Admin Management Workflow</span></div>
+    <div class="wf-files"><b>Source</b><code>handlers/admin.go</code></div>
+    <div class="wf-body"><pre class="mermaid">
+flowchart TD
+    A["Admin เข้าสู่ระบบ"] --> B["Admin Dashboard"]
+    B --> C1["บริหารจัดการสถานศึกษา<br/>GET / POST /api/schools"]
+    B --> C2["สร้างและควบคุม Enrollment Codes<br/>GET POST PUT DELETE /api/admin/codes"]
+    B --> C3["ตรวจสอบโครงสร้างตารางข้อมูล<br/>GET /api/admin/tables"]
+    B --> C4["รันคำสั่งคำนวณ / ตรวจสอบข้อมูล<br/>POST /api/admin/query"]
+    C1 --> D["บันทึกตาราง schools"]
+    C2 --> E["ตั้งค่า max_uses, role, expires_at"]
+    C3 --> F["แสดงผล Schema และ Row Counts"]
+    C4 --> G["ประมวลผล SQL Read Query และแสดงผลลัพธ์"]
+    </pre></div>
+  </div>
+
+  <div class="wf" id="wf14">
+    <div class="wf-head"><span class="wf-id">WF-14</span><h4>ระบบแจ้งเตือนและการติดตามสถานะออนไลน์</h4><span class="en">Notifications &amp; Online Status</span></div>
+    <div class="wf-files"><b>Source</b><code>models/models.go</code><code>handlers/data_getters.go</code></div>
+    <div class="wf-body"><pre class="mermaid">
+sequenceDiagram
+    autonumber
+    actor System as เหตุการณ์ในระบบ
+    participant API as Backend Handler
+    participant DB as Database
+    actor TargetUser as ผู้รับการแจ้งเตือน
+
+    System->>API: เกิดเหตุการณ์ (ใบสมัครอนุมัติ, Logbook ถูกตรวจ, คำขอลา)
+    API->>DB: บันทึก notifications (user_id, title, message, related_entity)
+    TargetUser->>API: GET /api/notifications
+    API->>DB: ดึงรายการ notifications (is_read = false)
+    API-->>TargetUser: แสดงป๊อปอัปแจ้งเตือนบน Angular Dashboard
+    TargetUser->>API: PUT /api/notifications/:id/read
+    API->>DB: อัปเดต is_read = true และบันทึก read_at
+    </pre></div>
+  </div>
+</section>
+
+<section id="s5">
+  <div class="sec-head"><span class="sec-num">05</span><h3>วงจรชีวิตการฝึกงานเต็มรูปแบบ</h3><span class="en">End-to-End Master Lifecycle</span></div>
+  <p class="lead">แผนภาพรวมแสดงลำดับการทำงานทั้ง 4 ระยะ ตั้งแต่การลงทะเบียนผู้ใช้งาน การคัดเลือกและจับคู่ฝึกงาน การปฏิบัติงานประจำวัน จนถึงการประเมินผลและปิดการฝึกงาน</p>
+  <div class="wf master">
+    <div class="wf-head"><span class="wf-id">E2E</span><h4>แผนภาพวงจรชีวิตการฝึกงาน 4 ระยะ</h4><span class="en">Onboarding → Recruitment → Operations → Evaluation</span></div>
+    <div class="wf-body"><pre class="mermaid">
+flowchart TD
+    subgraph Phase1 ["ระยะที่ 1 — Onboarding &amp; Registration"]
+        A1["Admin / Company ออก Enrollment Code"] --> A2["ผู้ใช้ Validate Code และ Register"]
+        A2 --> A3["ระบบ Hash Password และออก JWT Token"]
+    end
+    subgraph Phase2 ["ระยะที่ 2 — Recruitment &amp; Matching"]
+        B1["Company สร้าง Job Posting"] --> B2["Student ยื่นใบสมัคร + Resume"]
+        B2 --> B3["Company ตรวจสอบและนัดสัมภาษณ์"]
+        B3 --> B4{"ผลการคัดเลือก"}
+        B4 -->|Rejected| B5["ปฏิเสธใบสมัคร พร้อม Rejection Reason"]
+        B4 -->|Approved| B6["อนุมัติใบสมัคร และสร้าง Internship Record<br/>status: active"]
+    end
+    subgraph Phase3 ["ระยะที่ 3 — Internship Operations"]
+        C1["เริ่มการฝึกงาน"]
+        C1 --> C2["GPS Check-in / Check-out"]
+        C1 --> C3["ส่งรายงาน Logbook รายวัน / รายสัปดาห์"]
+        C1 --> C4["ยื่นใบลาป่วย / ลากิจ"]
+        C1 --> C5["ทำใบสั่งงาน Assignment และ Submit"]
+        C2 --> D1["Mentor / Advisor ตรวจสอบและอนุมัติ"]
+        C3 --> D1
+        C4 --> D1
+        C5 --> D1
+    end
+    subgraph Phase4 ["ระยะที่ 4 — Evaluation &amp; Completion"]
+        D1 --> E1["ประเมินผลด้วย Rubric Template"]
+        E1 --> E2["บันทึกคะแนน Mentor + Advisor + Company"]
+        E2 --> E3["สรุปผลและเปลี่ยนสถานะเป็น Completed"]
+    end
+    A3 --> B1
+    B6 --> C1
+    style B5 fill:#fbe9e9,stroke:#b04141
+    style B6 fill:#e8f2ea,stroke:#3f7d54
+    style E3 fill:#e8f2ea,stroke:#3f7d54
+    </pre></div>
+  </div>
+</section>
+
+</div><!-- /body -->
+
+<footer>
+  <div><b>Master Workflow Specification</b> — Internship Management System (progressintern)</div>
+  <div>Go · Gin · MySQL/TiDB · Angular 17 · TailwindCSS &nbsp;|&nbsp; 14 Core Workflows · 13 Handlers</div>
+</footer>
+</div><!-- /sheet -->
+
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script>
+mermaid.initialize({
+  startOnLoad:true,
+  securityLevel:'loose',
+  theme:'base',
+  fontFamily:"'IBM Plex Sans Thai', sans-serif",
+  themeVariables:{
+    background:'#ffffff',
+    primaryColor:'#eef2f7',
+    primaryTextColor:'#1b2330',
+    primaryBorderColor:'#12263f',
+    lineColor:'#4d5a6d',
+    secondaryColor:'#f5f7fa',
+    tertiaryColor:'#fafbfd',
+    fontSize:'14px',
+    actorBkg:'#e7ecf3',
+    actorTextColor:'#12263f',
+    actorBorder:'#12263f',
+    actorLineColor:'#8a99ad',
+    signalColor:'#1b2330',
+    signalTextColor:'#1b2330',
+    labelBoxBkgColor:'#8a6d3b',
+    labelBoxBorderColor:'#8a6d3b',
+    labelTextColor:'#ffffff',
+    loopTextColor:'#1b2330',
+    noteBkgColor:'#fdf3e3',
+    noteBorderColor:'#a97c2f',
+    sequenceNumberColor:'#ffffff',
+    clusterBkg:'#f7f9fc',
+    clusterBorder:'#c6d0dd'
+  },
+  flowchart:{curve:'basis',padding:14,nodeSpacing:44,rankSpacing:52,useMaxWidth:true},
+  sequence:{useMaxWidth:true,actorMargin:64,width:180,mirrorActors:false,boxMargin:12},
+  state:{useMaxWidth:true}
+});
+</script>
+</body>
+</html>
+
